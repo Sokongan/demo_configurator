@@ -18,7 +18,6 @@ type SofaModelProps = ModelProps & {
 export default function SofaModel({ width, height, depth, roomId, ...props }: SofaModelProps) {
   const nodes = ['Node155', 'Node156', 'Node157', 'Node158', 'Node159', 'Node160', 'Node161'];
   const path = './model/furniture.gltf';
-  console.log(roomId)
   // Dynamically get the position for the given roomId
   const dynamicPosition = useMemo(() => {
     return basePositionsByStudio[roomId]; // fallback default
@@ -27,13 +26,13 @@ export default function SofaModel({ width, height, depth, roomId, ...props }: So
   return (
     <Suspense fallback={null}>
       <BaseModel
-        name={'Sofa'} {...props}
-        width={width}
-        height={height}
-        depth={depth}
-        meshKeys={nodes}
-        modelPath={path}
-        position={dynamicPosition}      />
+      name={'Sofa'} {...props}
+      width={width}
+      height={height}
+      depth={depth}
+      meshKeys={nodes}
+      modelPath={path}
+      position={dynamicPosition}      />
     </Suspense>
   );
 }

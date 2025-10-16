@@ -10,11 +10,6 @@ import { CeilingMesh } from './UnitComponent/CeilingMesh';
 import SofaModel from './furnitureComponent/sofaModel';
 import { Vector3 } from 'three';
 import * as THREE from 'three'
-import WindowModel from './furnitureComponent/windowModel';
-
-
-
-
 
 interface FloorPlanSceneProps {
   plan: FloorPlanData;

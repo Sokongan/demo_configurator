@@ -3,44 +3,38 @@ import { Suspense, useMemo } from "react";
 import { ModelProps } from "../../lib/types";
 import BaseModel from "./BaseModel";
 
-// Map base positions for each studio unit
-
-
-type SofaModelProps = ModelProps & {
-  roomId: string; // Add roomId prop to identify which studio
+type WindowModelProps = ModelProps & {
+  roomId: string;
 };
 
+// Map base positions for each studio unit (stable reference)
+const basePositionsByStudio: Record<string, [number, number, number]> = {
+  studio1: [0, 0, 0], // depth offset will be added dynamically
+  studio2: [0, 0, 0],
+  studio3: [0, 0, 0],
+  studio4: [0, 0, 0],
+};
 
-// Dynamically get the position
-
-export default function WindowModel({ width, height, depth, roomId, ...props }: SofaModelProps) {
+export default function WindowModel({ width, height, depth, roomId, ...props }: WindowModelProps) {
   const nodes = ['Body_Courtyard_Template002_Window_reference_smd_mesh_0'];
   const path = './model/window.gltf';
-const basePositionsByStudio: Record<string, [number, number, number]> = {
-  studio1: [0, 0, -depth / 2 + 0.005], // Add a tiny offset for Z-fighting
-  studio2: [0, 0, -depth / 2 + 0.005],
-  studio3: [0, 0, -depth / 2 + 0.005],
-  studio4: [0, 0, -depth / 2 + 0.005 ],
-};
 
-const dynamicPosition: [number, number, number] = useMemo(() => {
-  // Use the negative Z for the front wall
-  return basePositionsByStudio[roomId] ?? [0, 0, -depth / 2 + 0.005]; 
-}, [roomId, depth]);
-const rotation: [number, number, number] = useMemo(() => {
-  return [0, Math.PI, 0]; // Rotate 180° around Y to face the room
-}, []);
+  const dynamicPosition: [number, number, number] = useMemo(() => {
+    const base = basePositionsByStudio[roomId] ?? [0, 0, 0];
+    return [base[0], base[1], base[2] - depth / 2 + 0.005]; // front wall offset
+  }, [roomId, depth]);
+
   return (
     <Suspense fallback={null}>
       <BaseModel
-             rotation={[0, 1.5, 0]} name={nodes[0]}
-              {...props}
-              width={width}
-              height={height}
-              depth={depth}
-              meshKeys={nodes}
-              modelPath={path}
-              position={dynamicPosition}      />
+        name={nodes[0]} rotation={[0, 1.5, 0]}
+        {...props}
+        width={width}
+        height={height}
+        depth={depth}
+        meshKeys={nodes}
+        modelPath={path}
+        position={dynamicPosition}      />
     </Suspense>
   );
 }

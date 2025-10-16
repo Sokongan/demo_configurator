@@ -3,6 +3,15 @@ import * as THREE from 'three';
 import { useEffect, useRef } from 'react';
 import { ModelProps } from '../../lib/types';
 import { useThree } from '@react-three/fiber';
+
+import { GLTF } from 'three-stdlib';
+
+type GLTFResult = GLTF & {
+  nodes: { [key: string]: THREE.Mesh };
+  materials: { [key: string]: THREE.Material };
+};
+
+
 type BaseModelProps = ModelProps & {
   meshKeys: string[];
   modelPath: string;
@@ -22,7 +31,7 @@ export default function BaseModel({
   rotation,
   ...props
 }: BaseModelProps) {
-  const { nodes, materials } = useGLTF(modelPath) as any;
+  const { nodes, materials } = useGLTF(modelPath) as unknown as GLTFResult;
   const groupRef = useRef<THREE.Group>(null);
   const objectSize = useRef(new THREE.Vector3());
   const { invalidate } = useThree(); // Add this

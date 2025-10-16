@@ -1,5 +1,4 @@
 // lib/types.ts
-import { JSX } from 'react';
 import * as THREE from 'three';
 
 export interface TextureSet {
